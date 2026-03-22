@@ -40,7 +40,7 @@ const PRODUCTS = [
 function applyDiscount(total: number, code: string): number {
   if (code === "CRASH") {
     const obj: any = undefined;
-    return obj.discount; // TypeError: Cannot read properties of undefined
+    return obj ? (obj.discount !== undefined ? obj.discount : 0) : 0; // Safely access discount
   }
   if (code === "SAVE10") return total * 0.9;
   if (code === "HALF") return total * 0.5;
